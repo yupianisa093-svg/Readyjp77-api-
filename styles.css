@@ -1974,3 +1974,153 @@ a:focus-visible {
 .game-card.blue .game-art {
   background-image: radial-gradient(circle at 50% 35%, #697492, #171d2d 70%);
 }
+
+.brand-logo {
+  display: block;
+  width: clamp(118px, 23vw, 180px);
+  height: auto;
+  filter: drop-shadow(0 0 7px rgba(232, 194, 105, .2));
+  transition: filter .25s ease, transform .25s ease;
+}
+
+.brand:hover .brand-logo {
+  filter: drop-shadow(0 0 12px rgba(246, 217, 141, .55));
+  transform: translateY(-1px);
+}
+
+.dialog-brand-logo {
+  display: block;
+  width: min(190px, 62%);
+  height: auto;
+  margin-bottom: 18px;
+  filter: drop-shadow(0 0 10px rgba(232, 194, 105, .24));
+}
+
+button {
+  transition:
+    color .22s ease,
+    border-color .22s ease,
+    box-shadow .22s ease,
+    background-color .22s ease,
+    transform .22s ease;
+}
+
+.icon-button {
+  border-radius: 50%;
+  transition: color .22s ease, background .22s ease, box-shadow .22s ease;
+}
+
+.icon-button:hover {
+  color: #ffe7a3;
+  background: radial-gradient(circle, rgba(226, 186, 99, .16), transparent 72%);
+  box-shadow: 0 0 18px rgba(231, 190, 99, .16);
+}
+
+.auth-switcher button,
+.dialog-submit,
+.promotion-card button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.auth-switcher button::before,
+.dialog-submit::before,
+.promotion-card button::before {
+  position: absolute;
+  top: -65%;
+  left: -75%;
+  width: 38%;
+  height: 230%;
+  content: "";
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .34), transparent);
+  transform: rotate(22deg);
+  transition: left .72s cubic-bezier(.2, .7, .2, 1);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.auth-switcher button:hover::before,
+.dialog-submit:hover::before,
+.promotion-card button:hover::before {
+  left: 140%;
+}
+
+.auth-switcher button:hover {
+  border-color: #ffe7a3;
+  box-shadow: 0 0 17px rgba(239, 202, 112, .26), inset 0 1px rgba(255, 246, 220, .2);
+  transform: translateY(-2px);
+}
+
+.auth-switcher button.active:hover {
+  box-shadow: 0 0 20px rgba(225, 68, 75, .32), 0 0 12px rgba(239, 202, 112, .2);
+}
+
+.dialog-submit,
+.promotion-card button {
+  box-shadow: 0 4px 14px rgba(198, 149, 66, .16), inset 0 1px rgba(255, 255, 255, .36);
+  transition: filter .22s ease, box-shadow .22s ease, transform .22s ease;
+}
+
+.dialog-submit:hover,
+.promotion-card button:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 0 20px rgba(235, 193, 95, .32), inset 0 1px rgba(255, 255, 255, .46);
+  transform: translateY(-2px);
+}
+
+.category-row .category {
+  transition: color .22s ease, border-color .22s ease, box-shadow .22s ease, transform .22s ease;
+}
+
+.category-row .category:hover {
+  border-color: rgba(248, 218, 145, .8);
+  box-shadow: 0 0 16px rgba(222, 181, 91, .2), inset 0 0 16px rgba(230, 194, 113, .07);
+  transform: translateY(-3px);
+}
+
+.bottom-nav button:not(.nav-login) {
+  transition: color .22s ease, filter .22s ease, transform .22s ease;
+}
+
+.bottom-nav button:not(.nav-login):hover {
+  color: #ffe6a0;
+  filter: drop-shadow(0 0 7px rgba(247, 211, 124, .54));
+  transform: translateY(-2px);
+}
+
+.bottom-nav .nav-login > span {
+  transition: box-shadow .24s ease, transform .24s ease, filter .24s ease;
+}
+
+.bottom-nav .nav-login:hover > span {
+  box-shadow: 0 0 0 2px #ffe09a, 0 0 24px rgba(246, 207, 112, .58);
+  filter: brightness(1.12);
+  transform: translateY(-2px) scale(1.03);
+}
+
+.game-card {
+  transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
+}
+
+.game-card:hover {
+  border-color: rgba(255, 221, 143, .92);
+  box-shadow: 0 0 22px rgba(236, 190, 91, .24), 0 12px 24px rgba(0, 0, 0, .34);
+  transform: translateY(-3px);
+}
+
+.app-dialog {
+  border-color: rgba(233, 199, 121, .32);
+  box-shadow: 0 0 24px rgba(216, 177, 94, .1), 0 20px 70px rgba(0, 0, 0, .78);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
